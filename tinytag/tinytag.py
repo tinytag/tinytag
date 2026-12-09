@@ -1257,16 +1257,9 @@ class _ID3(TinyTag):
         return self._create_tag_image(
             content[desc_end_pos:], pic_type, mime_type, desc)
 
-    @staticmethod
-    def _lrc_timestamp(seconds: float) -> str:
-        cs = int(seconds * 100)
-        minutes, cs = divmod(cs, 6000)
-        seconds, cs = divmod(cs, 100)
-        return f"{minutes:02d}:{seconds:02d}.{cs:02d}"
-
     def _parse_synced_lyrics(self, content: bytes) -> str:
         # Convert ID3 synced lyrics to LRC format
-        lyrics = ""
+        lyrics: list[str] = []
         content_length = len(content)
         encoding = content[0]
         # skip language (3)
@@ -1275,7 +1268,6 @@ class _ID3(TinyTag):
         start_pos = 6
         end_pos = self._find_string_end_pos(content, encoding, start_pos)
         offset = end_pos
-        found_line = False
         while offset < content_length:
             end_pos = self._find_string_end_pos(content, encoding, offset)
             value = self._decode_string(
@@ -1285,17 +1277,16 @@ class _ID3(TinyTag):
                 break
             time = unpack_from('>I', content, offset)[0]
             offset += 4
-            if found_line:
-                lyrics += '\n'
-            found_line = True
             if timestamp_format == 0x02:
                 # time in milliseconds
-                timestamp = self._lrc_timestamp(time / 1000)
+                cs = time // 10
+                minutes = cs // 6000
+                seconds = cs % 6000 // 100
+                cs %= 100
+                lyrics.append(f'[{minutes:02d}:{seconds:02d}.{cs:02d}]{value}')
             else:
-                lyrics += value
-                continue
-            lyrics += f'[{timestamp}]{value}'
-        return lyrics
+                lyrics.append(value)
+        return '\n'.join(lyrics)
 
     def _parse_id3v2_frame(self,
                            fh: BinaryIO,
