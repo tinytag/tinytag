@@ -1056,6 +1056,17 @@ TEST_FILES: dict[str, ExpectedTag] = dict([
         'filesize': 432,
         'bitrate': 8.0,
     }),
+    ('id3v23_extended_header.mp3', {
+        'other': OtherFields(),
+        'mime_type': 'audio/mpeg',
+        'is_lossless': False,
+        'filesize': 1998,
+        'bitrate': 31.849999999999998,
+        'channels': 1,
+        'duration': 0.1306122448979592,
+        'samplerate': 44100,
+        'title': 'some title',
+    }),
     ('mpeg1_id3v1.mp2', {
         'other': OtherFields(),
         'mime_type': 'audio/mpeg',

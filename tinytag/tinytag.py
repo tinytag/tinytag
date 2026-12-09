@@ -1135,9 +1135,14 @@ class _ID3(TinyTag):
             return size
         parsed_size = self._ID3V2_HEADER_SIZE
         if extended:  # just read over the extended header.
-            extd_size = self._unsynchsafe(fh.read(6))
-            parsed_size += extd_size
-            fh.seek(extd_size - 6, SEEK_CUR)  # jump over extended_header
+            size_len = 4
+            if major_version == 3:
+                extd_size = unpack_from('>I', fh.read(size_len))[0]
+            else:
+                extd_size = max(
+                    self._unsynchsafe(fh.read(size_len)) - size_len, 0)
+            parsed_size += size_len + extd_size
+            fh.seek(extd_size, SEEK_CUR)  # jump over extended_header
         while parsed_size < size:
             frame_size = self._parse_id3v2_frame(
                 fh, size, major_version=major_version)
