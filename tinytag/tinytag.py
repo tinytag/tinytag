@@ -1115,22 +1115,22 @@ class _ID3(TinyTag):
         self._duration_parsed = self._parse_duration
 
     def _parse_id3v2_header(self, fh: BinaryIO) -> tuple[int, bool, int]:
-        size = major = 0
+        size = major_version = 0
         extended = False
         # for info on the specs, see: http://id3.org/Developer%20Information
         header = fh.read(self._ID3V2_HEADER_SIZE)
         # check if there is an ID3v2 tag at the beginning of the file
         if (len(header) == self._ID3V2_HEADER_SIZE
                 and header.startswith(b'ID3')):
-            major = header[3]
+            major_version = header[3]
             extended = (header[5] & 0x40) > 0
             size += self._unsynchsafe(header, 6)
             if _DEBUG:
-                print(f'Found id3 v2.{major} tag with size {size}')
-        return size, extended, major
+                print(f'Found id3 v2.{major_version} tag with size {size}')
+        return size, extended, major_version
 
     def _parse_id3v2(self, fh: BinaryIO) -> int:
-        size, extended, major = self._parse_id3v2_header(fh)
+        size, extended, major_version = self._parse_id3v2_header(fh)
         if size <= 0:
             return size
         parsed_size = self._ID3V2_HEADER_SIZE
@@ -1139,7 +1139,8 @@ class _ID3(TinyTag):
             parsed_size += extd_size
             fh.seek(extd_size - 6, SEEK_CUR)  # jump over extended_header
         while parsed_size < size:
-            frame_size = self._parse_frame(fh, size, id3version=major)
+            frame_size = self._parse_id3v2_frame(
+                fh, size, major_version=major_version)
             if frame_size == -1:
                 break
             parsed_size += frame_size
@@ -1291,14 +1292,14 @@ class _ID3(TinyTag):
             lyrics += f'[{timestamp}]{value}'
         return lyrics
 
-    def _parse_frame(self,
-                     fh: BinaryIO,
-                     total_size: int,
-                     id3version: int | None = None) -> int:
+    def _parse_id3v2_frame(self,
+                           fh: BinaryIO,
+                           total_size: int,
+                           major_version: int | None = None) -> int:
         # ID3v2.2 especially ugly. see: http://id3.org/id3v2-00
-        header_len = parsed_size = 6 if id3version == 2 else 10
-        frame_size_bytes = 3 if id3version == 2 else 4
-        is_synchsafe_int = id3version == 4
+        header_len = parsed_size = 6 if major_version == 2 else 10
+        frame_size_bytes = 3 if major_version == 2 else 4
+        is_synchsafe_int = major_version == 4
         header = fh.read(header_len)
         if len(header) != header_len:
             return -1
