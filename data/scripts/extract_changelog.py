@@ -10,11 +10,11 @@ import sys
 BASE_PATH = os.path.normpath(
     os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..")
 )
-NEWS_FILE_PATH = os.path.join(BASE_PATH, "README.md")
+CHANGELOG_FILE_PATH = os.path.join(BASE_PATH, "CHANGELOG.md")
 
 
-def extract_release_notes():
-    """Extracts release notes for the specified version from README.md."""
+def extract_changelog():
+    """Extracts changelog for the specified version from CHANGELOG.md."""
 
     if len(sys.argv) < 2:
         print("No version provided")
@@ -24,20 +24,20 @@ def extract_release_notes():
     version = sys.argv[1]
     reading_notes = False
 
-    with open(NEWS_FILE_PATH, "rb") as file_handle:
+    with open(CHANGELOG_FILE_PATH, "rb") as file_handle:
         for line in file_handle:
             if reading_notes:
-                if line.startswith(b"### "):
+                if line.startswith(b"## "):
                     break
 
                 output += line
                 continue
 
-            if line.startswith(f"### {version} ".encode()):
+            if line.startswith(f"## {version} ".encode()):
                 reading_notes = True
 
     print(output.decode().strip())
 
 
 if __name__ == "__main__":
-    extract_release_notes()
+    extract_changelog()
