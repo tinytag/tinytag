@@ -326,51 +326,13 @@ metadata: dict = tag.as_dict()
 Additionally, you can also read embedded images by passing a `image=True`
 keyword argument to `TinyTag.get()`.
 
-If you need to receive an image of a specific kind, including its description,
-use `images`:
+Images are accessed through `images`:
 
 ```python
 tag.images: Images             # available embedded images
 ```
 
-The following common image attributes are available, providing the first
-located `Image` object of each kind:
-
-```python
-tag.images.front_cover: Image  # front cover
-tag.images.back_cover: Image   # back cover
-tag.images.media: Image        # media (e.g. CD label)
-```
-
-When present, any additional images are available in an `images.other`
-dictionary, using the following standardized key names:
-
-    generic
-    icon
-    alt_icon
-    front_cover
-    back_cover
-    media
-    leaflet
-    lead_artist
-    artist
-    conductor
-    band
-    composer
-    lyricist
-    recording_location
-    during_recording
-    during_performance
-    screen_capture
-    bright_colored_fish
-    illustration
-    band_logo
-    publisher_logo
-    unknown
-
-Provided values are always lists containing at least one `Image` object.
-
-The `Image` object provides the following attributes:
+`Image` objects provide the following attributes:
 
 ```python
 image.data: bytes               # image data
@@ -416,6 +378,17 @@ Output:
 > `tag.images.any` has replaced `tag.get_image()` in tinytag 2.0.0.
 > `tag.get_image()` will be removed in the future.
 
+#### Common Images
+
+The following common image attributes are available, providing the first
+located `Image` object of each kind:
+
+```python
+tag.images.front_cover: Image  # front cover
+tag.images.back_cover: Image   # back cover
+tag.images.media: Image        # media (e.g. CD label)
+```
+
 To receive a common image, e.g. `front_cover`:
 
 ```python
@@ -429,6 +402,36 @@ if cover_image is not None:
     data: bytes = cover_image.data
     description: str | None = cover_image.description
 ```
+
+#### Additional Images
+
+When present, any additional images are available in an `images.other`
+dictionary, using the following standardized key names:
+
+    generic
+    icon
+    alt_icon
+    front_cover
+    back_cover
+    media
+    leaflet
+    lead_artist
+    artist
+    conductor
+    band
+    composer
+    lyricist
+    recording_location
+    during_recording
+    during_performance
+    screen_capture
+    bright_colored_fish
+    illustration
+    band_logo
+    publisher_logo
+    unknown
+
+Provided values are always lists containing at least one `Image` object.
 
 To receive an additional image, e.g. `bright_colored_fish`:
 
