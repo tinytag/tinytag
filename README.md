@@ -104,6 +104,15 @@ $ python3 -m tinytag /some/music.mp3
 Check `python3 -m tinytag --help` for all CLI options, for example other
 output formats.
 
+### File-like Objects
+
+To use a file-like object (e.g. BytesIO) instead of a file path, pass a
+`file_obj` keyword argument:
+
+```python
+tag: TinyTag = TinyTag.get(file_obj=your_file_obj)
+```
+
 ### Supported Files
 
 To receive a tuple of file extensions tinytag supports, use the
@@ -469,15 +478,6 @@ explicitly specified.
 
 ```python
 tag: TinyTag = TinyTag.get('a_file_with_gbk_encoding.mp3', encoding='gbk')
-```
-
-### File-like Objects
-
-To use a file-like object (e.g. BytesIO) instead of a file path, pass a
-`file_obj` keyword argument:
-
-```python
-tag: TinyTag = TinyTag.get(file_obj=your_file_obj)
 ```
 
 ### Exceptions
