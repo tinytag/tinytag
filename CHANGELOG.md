@@ -5,6 +5,12 @@
 
 # Changelog
 
+## 2.3.3 (2026-12-13)
+
+- Mark Python 3.15 as supported
+- ID3: Read ID3v2.3 extended header sizes correctly
+- ID3: Optimize parsing of synchronized lyrics
+
 ## 2.3.2 (2026-09-07)
 
 - ID3: Optimize parsing of UTF-16 strings
