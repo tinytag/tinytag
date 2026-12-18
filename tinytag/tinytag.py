@@ -322,8 +322,6 @@ class TinyTag:
             return
         if fieldname not in self.other:
             self.other[fieldname] = []
-        if value in self.other[fieldname]:
-            return
         if _DEBUG:
             print(f'Adding value {value!r} to field {fieldname}')
         self.other[fieldname].append(value)

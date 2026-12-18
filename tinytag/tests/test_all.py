@@ -861,12 +861,24 @@ TEST_FILES: dict[str, ExpectedTag] = dict([
     }),
     ('duplicate_fields.mp3', {
         'other': OtherFields({
-            'title': ['new title', 'another title'],
-            'artist': ['new artist', 'another artist'],
-            'album': ['new album', 'another album'],
-            'comment': ['new comment', 'another comment'],
-            'track': ['2', '99'],
-            'lyrics': ['duplicate lyrics', 'new lyrics', 'more lyrics'],
+            'title': [
+                'new title', 'new title', 'another title', 'another title'
+            ],
+            'artist': [
+                'new artist', 'new artist', 'another artist', 'another artist'
+            ],
+            'album': [
+                'new album', 'new album', 'another album', 'another album'
+            ],
+            'comment': [
+                'new comment', 'new comment', 'another comment',
+                'another comment'
+            ],
+            'track': ['2', '2', '99', '99'],
+            'lyrics': [
+                'duplicate lyrics', 'duplicate lyrics', 'duplicate lyrics',
+                'new lyrics', 'new lyrics', 'more lyrics', 'more lyrics'
+            ],
         }),
         'mime_type': 'audio/mpeg',
         'is_lossless': False,
@@ -2124,7 +2136,7 @@ TEST_FILES: dict[str, ExpectedTag] = dict([
             'encodingtime': ['128861118183900000'],
             'wmfsdkversion': ['11.0.5721.5145'],
             'wmfsdkneeded': ['0.0.0.0000'],
-            'isvbr': ['1'],
+            'isvbr': ['1', '1'],
             'peakvalue': ['30369'],
             'averagelevel': ['7291'],
             'deviceconformancetemplate': ['L2'],
