@@ -5,6 +5,11 @@
 
 # Changelog
 
+## 2.3.4 (2026-12-19)
+
+- Stop checking for duplicate field values
+- Optimize string splitting in a few cases
+
 ## 2.3.3 (2026-12-13)
 
 - Mark Python 3.15 as supported
